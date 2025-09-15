@@ -235,20 +235,20 @@ impl Drop for HotPath {
             let _ = rx.recv();
         }
 
-        if let Ok(state_guard) = state.read()
-            && let Some(ref stats) = state_guard.stats
-        {
-            let total_elapsed = _end_time.duration_since(state_guard.start_time);
-            if stats.is_empty() {
-                display_no_measurements_message(total_elapsed, &state_guard.caller_name);
-            } else {
-                display_performance_summary(
-                    stats,
-                    total_elapsed,
-                    &state_guard.caller_name,
-                    &state_guard.percentiles,
-                    state_guard.format,
-                );
+        if let Ok(state_guard) = state.read() {
+            if let Some(ref stats) = state_guard.stats {
+                let total_elapsed = _end_time.duration_since(state_guard.start_time);
+                if stats.is_empty() {
+                    display_no_measurements_message(total_elapsed, &state_guard.caller_name);
+                } else {
+                    display_performance_summary(
+                        stats,
+                        total_elapsed,
+                        &state_guard.caller_name,
+                        &state_guard.percentiles,
+                        state_guard.format,
+                    );
+                }
             }
         }
     }
